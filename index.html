@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JM DRIVER - Transport Premium VTC</title>
+    <meta name="description" content="Voyagez en Mercedes-Benz avec JM DRIVER. Élégance, discrétion et confort absolu à Paris et Île-de-France.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Styles for 3D Text -->
+    <style>
+        .logo-3d {
+            text-shadow: 2px 2px 0px #333, 4px 4px 0px #222, 8px 8px 15px rgba(0,0,0,0.8);
+        }
+        /* Hide scrollbar for clean modal */
+        .no-scroll {
+            overflow: hidden;
+        }
+        /* Custom date/time picker colors for dark backgrounds */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-900 bg-white overflow-x-hidden text-sm">
+
+    <!-- --- VARIABLES JS (Configuration) --- -->
+    <script>
+        const WHATSAPP_NUMBER = "33759529437";
+        const EMAIL_ADDRESS = "jmdreamdriver@gmail.com";
+    </script>
+
+    <!-- --- MODALE MENTIONS LÉGALES (Hidden by default) --- -->
+    <div id="legal-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-6 bg-black/90 backdrop-blur-md">
+        <div class="bg-white w-full max-w-2xl max-h-[80vh] overflow-y-auto p-8 relative rounded-sm shadow-2xl">
+            <button onclick="toggleModal(false)" class="absolute top-4 right-4 p-2 hover:bg-gray-100 transition rounded-full">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <h2 class="text-2xl font-black italic uppercase tracking-tighter mb-8 border-b pb-4 text-black">Mentions Légales</h2>
+            <div class="space-y-6 text-sm text-gray-600 leading-relaxed font-bold">
+                <section>
+                    <h3 class="font-bold text-black uppercase mb-2">1. Éditeur du site</h3>
+                    <p>Le site internet JM DRIVER est édité par l'entreprise <strong>JM DRIVER</strong>.</p>
+                    <p>SIRET : 901 285 379</p>
+                    <p>Siège social : Paris France</p>
+                    <p>Directeur de la publication : Direction JM DRIVER</p>
+                    <p>Contact : 07 59 52 94 37 / jmdreamdriver@gmail.com</p>
+                </section>
+                <section>
+                    <h3 class="font-bold text-black uppercase mb-2">2. Hébergement</h3>
+                    <p>Ce site est hébergé par des plateformes de déploiement Cloud sécurisées (Netlify).</p>
+                </section>
+                <section>
+                    <h3 class="font-bold text-black uppercase mb-2">3. Propriété intellectuelle</h3>
+                    <p>L'ensemble du contenu (textes, images, logos) est la propriété exclusive de JM DRIVER.</p>
+                </section>
+                <p class="pt-4 italic border-t text-xs">© <span id="year"></span> JM DRIVER - Tous droits réservés.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- NAVIGATION --- -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-transparent py-8">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <div id="nav-logo-text" class="text-4xl md:text-5xl font-black tracking-tighter text-white uppercase italic">
+                    JM<span class="text-gray-400 font-light ml-1">DRIVER</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex space-x-8 items-center text-white text-[10px] font-black tracking-[0.2em] uppercase">
+                <a href="#accueil" class="hover:text-gray-400 transition">Accueil</a>
+                <a href="#tarifs" class="hover:text-gray-400 transition">Tarifs</a>
+                <a href="#flotte" class="hover:text-gray-400 transition">Flotte</a>
+                <div class="flex items-center gap-5 border-l border-white/20 pl-8 font-bold">
+                    <a href="https://www.instagram.com/jmdriver_?igsh=cjduMWRqdGliMjd6&utm_source=qr" target="_blank" rel="noopener noreferrer" class="hover:text-gray-400 transition" title="Instagram"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="https://www.snapchat.com/add/jmdriver_001" target="_blank" rel="noopener noreferrer" class="hover:text-gray-400 transition" title="Snapchat"><i data-lucide="ghost" class="w-5 h-5"></i></a>
+                    <a href="mailto:jmdreamdriver@gmail.com" target="_blank" rel="noopener noreferrer" class="hover:text-gray-400 transition" title="Email"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                </div>
+                <a href="#reservation" class="px-8 py-3 border-2 border-white hover:bg-white hover:text-black transition duration-300 font-black">RÉSERVER</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="lg:hidden text-white" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden fixed inset-0 bg-black flex flex-col items-center justify-center space-y-8 text-white text-2xl font-light z-[60]">
+             <button class="absolute top-6 right-6" onclick="toggleMobileMenu()"><i data-lucide="x" class="w-10 h-10"></i></button>
+              <a href="#accueil" onclick="toggleMobileMenu()" class="font-black uppercase italic tracking-tighter text-4xl">JM DRIVER</a>
+              <a href="#tarifs" onclick="toggleMobileMenu()">Tarifs</a>
+              <a href="#flotte" onclick="toggleMobileMenu()">Flotte</a>
+              <div class="flex gap-10 pt-4">
+                <a href="https://www.instagram.com/jmdriver_?igsh=cjduMWRqdGliMjd6&utm_source=qr" target="_blank"><i data-lucide="instagram" class="w-10 h-10"></i></a>
+                <a href="https://www.snapchat.com/add/jmdriver_001" target="_blank"><i data-lucide="ghost" class="w-10 h-10"></i></a>
+                <a href="mailto:jmdreamdriver@gmail.com"><i data-lucide="mail" class="w-10 h-10"></i></a>
+              </div>
+              <a href="#reservation" onclick="toggleMobileMenu()" class="mt-8 px-12 py-5 border-2 border-white uppercase text-lg tracking-widest font-black">Réserver</a>
+        </div>
+    </nav>
+
+    <!-- --- HERO SECTION --- -->
+    <section id="accueil" class="relative min-h-screen py-20 flex items-center justify-center bg-black">
+        <div class="absolute inset-0 z-0">
+            <img src="https://i.postimg.cc/02spmhQB/IMG-7276.jpg" alt="JM DRIVER Mercedes Benz" class="w-full h-full object-cover opacity-70" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90"></div>
+        </div>
+        <div class="container mx-auto px-6 z-10 text-center">
+            <div class="mb-8 inline-block py-1 px-4 border border-white/30 rounded-full text-white text-[11px] tracking-[0.4em] uppercase bg-white/5 backdrop-blur-sm font-black">
+                Service de Transport Premium
+            </div>
+            
+            <h1 class="logo-3d text-7xl md:text-[10rem] lg:text-[14rem] font-black text-white mb-10 tracking-tighter uppercase italic leading-none">
+                JM<span class="text-gray-400">DRIVER</span>
+            </h1>
+            
+            <div class="text-gray-200 max-w-2xl mx-auto space-y-6 font-bold">
+                <p class="text-xl md:text-3xl font-light tracking-wide leading-tight uppercase">
+                    Voyagez en Mercedes-Benz. <br/>
+                    Élégance, discrétion et confort absolu à chaque instant.
+                </p>
+                <p class="text-2xl md:text-4xl text-white font-black italic tracking-[0.2em] pt-4 uppercase">Arrivez avec élégance</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center mt-16">
+                <a href="#reservation" class="px-12 py-5 bg-white text-black font-bold uppercase tracking-widest hover:bg-gray-200 transition text-md">Réserver</a>
+                <a href="https://wa.me/33759529437" target="_blank" rel="noopener noreferrer" class="px-12 py-5 border-2 border-white text-white font-bold uppercase tracking-widest hover:bg-white/10 transition flex items-center justify-center gap-3">
+                    <!-- WhatsApp SVG Icon -->
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" class="inline-block font-black">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.63 1.438h.004c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    WhatsApp Direct
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- RÉSERVATION SECTION --- -->
+    <section id="reservation" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-black rounded-sm shadow-3xl p-8 md:p-16 -mt-40 relative z-20 border border-white/10">
+                <h3 class="text-3xl font-black text-white mb-12 text-center uppercase tracking-widest italic font-bold">Devis & Réservation</h3>
+                
+                <form id="bookingForm" class="grid grid-cols-1 md:grid-cols-2 gap-8 font-bold">
+                    <div class="space-y-3">
+                        <label class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold ml-1">Prise en charge</label>
+                        <div class="relative group">
+                            <i data-lucide="map-pin" class="absolute top-4 left-4 text-white/40 group-focus-within:text-white transition-colors w-5 h-5"></i>
+                            <input type="text" id="depart" placeholder="Adresse, Gare ou Aéroport" class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 text-white focus:border-white focus:bg-white/10 focus:outline-none transition-all rounded-none placeholder:text-gray-600 font-bold" required>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold ml-1">Destination</label>
+                        <div class="relative group">
+                            <i data-lucide="map-pin" class="absolute top-4 left-4 text-white/40 group-focus-within:text-white transition-colors w-5 h-5"></i>
+                            <input type="text" id="arrivee" placeholder="Votre destination finale" class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 text-white focus:border-white focus:bg-white/10 focus:outline-none transition-all rounded-none placeholder:text-gray-600 font-bold" required>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold ml-1">Date</label>
+                        <div class="relative group">
+                            <i data-lucide="calendar" class="absolute top-4 left-4 text-white/40 group-focus-within:text-white transition-colors z-10 font-bold w-5 h-5"></i>
+                            <input type="date" id="date" class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 text-white focus:border-white focus:bg-white/10 focus:outline-none transition-all rounded-none font-bold [color-scheme:dark]" required>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold ml-1">Heure</label>
+                        <div class="relative group">
+                            <i data-lucide="clock" class="absolute top-4 left-4 text-white/40 group-focus-within:text-white transition-colors z-10 font-bold w-5 h-5"></i>
+                            <input type="time" id="heure" class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 text-white focus:border-white focus:bg-white/10 focus:outline-none transition-all rounded-none font-bold [color-scheme:dark]" required>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold ml-1">Passagers</label>
+                        <div class="relative group">
+                            <i data-lucide="users" class="absolute top-4 left-4 text-white/40 group-focus-within:text-white transition-colors z-10 font-bold w-5 h-5"></i>
+                            <select id="passagers" class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 text-white focus:border-white focus:bg-white/10 focus:outline-none transition-all rounded-none font-bold [color-scheme:dark] appearance-none">
+                                <option value="1">1 Passager</option>
+                                <option value="2">2 Passagers</option>
+                                <option value="3">3 Passagers</option>
+                                <option value="4">4 Passagers</option>
+                                <option value="5">5 Passagers</option>
+                                <option value="6">6 Passagers</option>
+                                <option value="7">7 Passagers</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold ml-1">Véhicule souhaité</label>
+                        <div class="relative group">
+                            <i data-lucide="car" class="absolute top-4 left-4 text-white/40 group-focus-within:text-white transition-colors z-10 font-bold w-5 h-5"></i>
+                            <select id="vehicule" class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 text-white focus:border-white focus:bg-white/10 focus:outline-none transition-all rounded-none font-bold [color-scheme:dark] appearance-none">
+                                <option value="Mercedes Classe E">Mercedes Classe E (Premium)</option>
+                                <option value="Mercedes Classe V">Mercedes Classe V (Van Luxe)</option>
+                                <option value="Mercedes Classe C">Mercedes Classe C (Sérénité)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2 mt-6">
+                        <button type="submit" class="w-full py-6 bg-white text-black font-black uppercase tracking-[0.3em] hover:bg-gray-200 active:scale-[0.98] transition-all flex items-center justify-center gap-4 text-lg font-black">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" class="inline-block font-black">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.63 1.438h.004c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                            Réserver par WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- FLOTTE SECTION --- -->
+    <section id="flotte" class="py-24 bg-gray-50 text-sm font-bold">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-7xl font-black text-black mb-4 uppercase italic tracking-tighter">La Flotte JM DRIVER</h2>
+                <div class="w-32 h-2 bg-black mx-auto mt-6 font-bold"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-12 font-bold">
+                <!-- V CLASS -->
+                <div class="bg-white group shadow-2xl transition-all duration-500 flex flex-col h-full border border-gray-100 overflow-hidden font-black">
+                    <div class="overflow-hidden h-72 relative bg-gray-100 font-black">
+                        <img src="https://i.postimg.cc/br1Rxhkb/B8C4EAE9-0F50-4504-9DEA-DE0C52BD74FE.png" alt="Mercedes Classe V" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 font-black" />
+                        <div class="absolute top-6 left-6 bg-black text-white text-[10px] px-4 py-2 font-black uppercase tracking-[0.2em] shadow-xl font-black">Van Luxe</div>
+                    </div>
+                    <div class="p-10 text-center flex-grow font-black">
+                        <h3 class="text-xs font-black text-gray-400 uppercase tracking-[0.3em] mb-2 font-black">Gamme Van</h3>
+                        <h4 class="text-3xl font-black mb-3 uppercase italic tracking-tighter font-black">Mercedes Classe V</h4>
+                        <p class="text-gray-500 text-[11px] uppercase tracking-[0.4em] mb-8 flex items-center justify-center gap-3 font-black"><i data-lucide="users" class="w-4 h-4"></i> 6/7 Passagers</p>
+                        <ul class="space-y-3 text-left w-full border-t pt-6 font-black">
+                            <li class="text-[11px] text-gray-600 uppercase tracking-[0.1em] flex items-center gap-3 font-black"><div class="w-1.5 h-1.5 bg-black"></div> Intérieur équipé</li>
+                            <li class="text-[11px] text-gray-600 uppercase tracking-[0.1em] flex items-center gap-3 font-black"><div class="w-1.5 h-1.5 bg-black"></div> Double porte coulissante</li>
+                            <li class="text-[11px] text-gray-600 uppercase tracking-[0.1em] flex items-center gap-3 font-black"><div class="w-1.5 h-1.5 bg-black"></div> Coffre gros volume</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- E CLASS -->
+                <div class="bg-white group shadow-2xl transition-all duration-500 flex flex-col h-full border border-gray-100 overflow-hidden font-black">
+                    <div class="overflow-hidden h-72 relative bg-gray-100 font-black">
+                        <img src="https://i.postimg.cc/7hSN3k0N/2a0d37c8-c7d9-4d39-8dcb-ae86bc512785.jpg" alt="Mercedes Classe E" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 font-black" />
+                        <div class="absolute top-6 left-6 bg-black text-white text-[10px] px-4 py-2 font-black uppercase tracking-[0.2em] shadow-xl font-black">Premium</div>
+                    </div>
+                    <div class="p-10 text-center flex-grow font-black">
+                        <h3 class="text-xs font-black text-gray-400 uppercase tracking-[0.3em] mb-2 font-black">Gamme Business</h3>
+                        <h4 class="text-3xl font-black mb-3 uppercase italic tracking-tighter font-black">Mercedes Classe E</h4>
+                        <p class="text-gray-500 text-[11px] uppercase tracking-[0.4em] mb-8 flex items-center justify-center gap-3 font-black"><i data-lucide="users" class="w-4 h-4"></i> 3 Passagers</p>
+                        <ul class="space-y-3 text-left w-full border-t pt-6 font-black">
+                            <li class="text-[11px] text-gray-600 uppercase tracking-[0.1em] flex items-center gap-3 font-black"><div class="w-1.5 h-1.5 bg-black"></div> Confort Business</li>
+                            <li class="text-[11px] text-gray-600 uppercase tracking-[0.1em] flex items-center gap-3 font-black"><div class="w-1.5 h-1.5 bg-black"></div> Intérieur Cuir Nappa</li>
+                            <li class="text-[11px] text-gray-600 uppercase tracking-[0.1em] flex items-center gap-3 font-black"><div class="w-1.5 h-1.5 bg-black"></div> Isolation phonique</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- C CLASS -->
+                <div class="bg-white group shadow-2xl transition-all duration-500 flex flex-col h-full border border-gray-100 overflow-hidden font-black">
+                    <div class="overflow-hidden h-72 relative bg-gray-100 font-black">
+                        <img src="https://i.postimg.cc/qq2GsTyL/c2ebd6c0-48e9-4bd1-918e-ba2264950a92.jpg" alt="Mercedes Classe C" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 font-black" />
+                        <div class="absolute top-6 left-6 bg-black text-white text-[10px] px-4 py-2 font-black uppercase tracking-[0.2em] shadow-xl font-black">Sérénité</div>
+                    </div>
+                    <div class="p-10 text-center flex-grow font-black">
+                        <h3 class="text-xs font-black text-gray-400 uppercase tracking-[0.3em] mb-2 font-black">Gamme Berline</h3>
+                        <h4 class="text-3xl font-black mb-3 uppercase italic tracking-tighter font-black">Mercedes Classe C</h4>
+                        <p class="text-gray-500 text-[11px] uppercase tracking-[0.4em] mb-8 flex items-center justify-center gap-3 font-black"><i data-lucide="users" class="w-4 h-4"></i> 3 Passagers</p>
+                        <ul class="space-y-3 text-left w-full border-t pt-6 font-black">
+                            <li class="text-[11px] text-gray-600 uppercase tracking-[0.1em] flex items-center gap-3 font-black"><div class="w-1.5 h-1.5 bg-black"></div> Finition Luxe Classique</li>
+                            <li class="text-[11px] text-gray-600 uppercase tracking-[0.1em] flex items-center gap-3 font-black"><div class="w-1.5 h-1.5 bg-black"></div> Discrétion totale</li>
+                            <li class="text-[11px] text-gray-600 uppercase tracking-[0.1em] flex items-center gap-3 font-black"><div class="w-1.5 h-1.5 bg-black"></div> Technologie Mercedes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- TARIFS SECTION --- -->
+    <section id="tarifs" class="py-24 bg-white border-t border-gray-100 text-sm font-black">
+        <div class="container mx-auto px-6 text-center font-black">
+            <h2 class="text-5xl md:text-7xl font-black text-black mb-16 uppercase italic tracking-tighter">Forfaits Fixes</h2>
+            
+            <div class="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto text-left mt-16 mb-20 font-black">
+                <!-- Berline Card -->
+                <div class="border-2 border-black/10 shadow-2xl overflow-hidden flex flex-col h-full bg-white font-black">
+                    <div class="bg-black text-white py-8 px-8 font-black uppercase italic tracking-[0.2em] text-center text-xl">Berlines (E/C)</div>
+                    <div class="p-10 space-y-6 flex-grow font-black">
+                        <div class="flex justify-between items-center py-4 border-b border-gray-100 last:border-0 px-2 font-black">
+                            <span class="text-xs uppercase tracking-widest text-gray-500 font-black">Paris ↔ Roissy CDG</span>
+                            <span class="text-2xl font-black italic tracking-tighter text-black">70€</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 border-b border-gray-100 last:border-0 px-2 font-black">
+                            <span class="text-xs uppercase tracking-widest text-gray-500 font-black">Paris ↔ Orly</span>
+                            <span class="text-2xl font-black italic tracking-tighter text-black">60€</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 border-b border-gray-100 last:border-0 px-2 font-black">
+                            <span class="text-xs uppercase tracking-widest text-gray-500 font-black">Paris ↔ Disneyland</span>
+                            <span class="text-2xl font-black italic tracking-tighter text-black">80€</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 border-b border-gray-100 last:border-0 px-2 font-black">
+                            <span class="text-xs uppercase tracking-widest text-gray-500 font-black">Roissy CDG ↔ Orly</span>
+                            <span class="text-2xl font-black italic tracking-tighter text-black">90€</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 border-b border-gray-100 last:border-0 px-2 font-black">
+                            <span class="text-xs uppercase tracking-widest text-gray-500 font-black">Paris ↔ Beauvais</span>
+                            <span class="text-2xl font-black italic tracking-tighter text-black">120€</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 border-b border-gray-100 last:border-0 px-2 font-black">
+                            <span class="text-xs uppercase tracking-widest text-gray-500 font-black">Paris ↔ Grandes Gares</span>
+                            <span class="text-2xl font-black italic tracking-tighter text-black">50€</span>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-6 text-center border-t border-gray-100 font-black">
+                        <p class="text-[12px] uppercase tracking-[0.2em] font-black text-gray-400">
+                            Trajet simple / Mise à disposition : <span class="text-black font-black italic">Sur devis</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Van Card -->
+                <div class="border-2 border-black/10 shadow-2xl overflow-hidden flex flex-col h-full bg-white font-black">
+                    <div class="bg-gray-900 text-white py-8 px-8 font-black uppercase italic tracking-[0.2em] text-center text-xl">Van Mercedes (V)</div>
+                    <div class="p-10 space-y-6 flex-grow font-black">
+                         <div class="flex justify-between items-center py-4 border-b border-gray-100 last:border-0 px-2 font-black">
+                            <span class="text-xs uppercase tracking-widest text-gray-500 font-black">Paris ↔ Roissy CDG</span>
+                            <span class="text-2xl font-black italic tracking-tighter text-black">80€</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 border-b border-gray-100 last:border-0 px-2 font-black">
+                            <span class="text-xs uppercase tracking-widest text-gray-500 font-black">Paris ↔ Orly</span>
+                            <span class="text-2xl font-black italic tracking-tighter text-black">70€</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 border-b border-gray-100 last:border-0 px-2 font-black">
+                            <span class="text-xs uppercase tracking-widest text-gray-500 font-black">Paris ↔ Disneyland</span>
+                            <span class="text-2xl font-black italic tracking-tighter text-black">90€</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 border-b border-gray-100 last:border-0 px-2 font-black">
+                            <span class="text-xs uppercase tracking-widest text-gray-500 font-black">Roissy CDG ↔ Orly</span>
+                            <span class="text-2xl font-black italic tracking-tighter text-black">100€</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 border-b border-gray-100 last:border-0 px-2 font-black">
+                            <span class="text-xs uppercase tracking-widest text-gray-500 font-black">Paris ↔ Beauvais</span>
+                            <span class="text-2xl font-black italic tracking-tighter text-black">160€</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 border-b border-gray-100 last:border-0 px-2 font-black">
+                            <span class="text-xs uppercase tracking-widest text-gray-500 font-black">Paris ↔ Grandes Gares</span>
+                            <span class="text-2xl font-black italic tracking-tighter text-black">50€</span>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-6 text-center border-t border-gray-100 font-black">
+                        <p class="text-[12px] uppercase tracking-[0.2em] font-black text-gray-400 font-black font-black">
+                            Trajet simple / Mise à disposition : <span class="text-black font-black italic font-black font-black">Sur devis</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto border-t pt-16 font-black">
+                <h3 class="text-sm font-black uppercase tracking-[0.4em] text-gray-400 mb-10 italic">Modes de paiement acceptés à bord</h3>
+                <div class="flex flex-wrap justify-center items-center gap-16 opacity-100 font-black">
+                    <div class="flex flex-col items-center gap-4 font-black">
+                        <i data-lucide="credit-card" class="w-11 h-11 stroke-[1.5]"></i>
+                        <span class="text-[10px] uppercase font-black tracking-widest font-black">CB / AMEX</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-4 font-black font-black">
+                        <i data-lucide="smartphone" class="w-11 h-11 stroke-[1.5]"></i>
+                        <span class="text-[10px] uppercase font-black tracking-widest font-black">Apple & Google Pay</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-4 font-black font-black">
+                        <i data-lucide="banknote" class="w-11 h-11 stroke-[1.5]"></i>
+                        <span class="text-[10px] uppercase font-black tracking-widest font-black">Espèces</span>
+                    </div>
+                </div>
+                <p class="mt-12 text-[11px] text-gray-500 uppercase tracking-widest font-black">Facture envoyée immédiatement par e-mail ou SMS</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- FOOTER --- -->
+    <footer id="contact" class="bg-black text-white pt-32 pb-16 font-black">
+        <div class="container mx-auto px-6 text-center font-black">
+            <div class="logo-3d text-5xl md:text-7xl font-black mb-10 uppercase italic tracking-tighter">
+                JM<span class="text-gray-600 font-light">DRIVER</span>
+            </div>
+            
+            <p class="text-gray-400 font-bold mb-12 max-w-lg mx-auto italic tracking-[0.3em] uppercase text-xs font-black">Paris France</p>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-20 font-black tracking-widest">
+                <a href="https://wa.me/33759529437" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 border-2 border-white/20 px-8 py-5 hover:bg-green-600 hover:border-green-600 transition uppercase text-xs font-black">
+                    <!-- WhatsApp SVG Icon -->
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" class="inline-block font-black">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.63 1.438h.004c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    <div class="flex flex-col items-start text-left leading-tight font-black">
+                        <span class="text-[9px] opacity-70 font-black">WhatsApp</span>
+                        <span class="text-md font-black">07 59 52 94 37</span>
+                    </div>
+                </a>
+                <a href="mailto:jmdreamdriver@gmail.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 border-2 border-white/20 px-8 py-5 hover:bg-blue-600 hover:border-blue-600 transition uppercase text-xs font-black">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                    <div class="flex flex-col items-start text-left leading-tight font-black">
+                        <span class="text-[9px] opacity-70 font-black">E-mail</span>
+                        <span class="text-md font-black">Contact</span>
+                    </div>
+                </a>
+                <a href="https://www.instagram.com/jmdriver_?igsh=cjduMWRqdGliMjd6&utm_source=qr" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 border-2 border-white/20 px-8 py-5 hover:bg-white hover:text-black transition uppercase text-xs font-black font-black">
+                    <i data-lucide="instagram" class="w-5 h-5"></i> <span class="text-md font-black">Instagram</span>
+                </a>
+                <a href="https://www.snapchat.com/add/jmdriver_001" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 border-2 border-white/20 px-8 py-5 hover:bg-yellow-500 hover:border-yellow-500 hover:text-black transition uppercase text-xs font-black font-black">
+                    <i data-lucide="ghost" class="w-5 h-5"></i> <span class="text-md font-black">Snapchat</span>
+                </a>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 text-[11px] text-gray-600 tracking-widest uppercase font-black font-black">
+                <span>&copy; <span id="copyright-year">2024</span> JM DRIVER — SIRET : 901 285 379</span>
+                <span class="hidden md:inline font-black font-black">|</span>
+                <button onclick="toggleModal(true)" class="hover:text-white transition underline font-black">Mentions Légales</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script>
+        // 1. Initialiser les icônes Lucide
+        lucide.createIcons();
+
+        // 2. Mettre à jour l'année automatiquement
+        const currentYear = new Date().getFullYear();
+        document.getElementById('year').textContent = currentYear;
+        document.getElementById('copyright-year').textContent = currentYear;
+
+        // 3. Gestion du Scroll (Navbar style)
+        const navbar = document.getElementById('navbar');
+        const logoText = document.getElementById('nav-logo-text');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('bg-transparent', 'py-8');
+                navbar.classList.add('bg-black', 'shadow-xl', 'py-4');
+                logoText.classList.add('logo-3d'); // Appliquer style 3D au scroll
+            } else {
+                navbar.classList.add('bg-transparent', 'py-8');
+                navbar.classList.remove('bg-black', 'shadow-xl', 'py-4');
+                logoText.classList.remove('logo-3d');
+            }
+        });
+
+        // 4. Gestion du Menu Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const body = document.body;
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                body.classList.add('overflow-hidden'); // Empêcher le scroll
+            } else {
+                menu.classList.add('hidden');
+                body.classList.remove('overflow-hidden');
+            }
+        }
+
+        // 5. Gestion de la Modale Mentions Légales
+        function toggleModal(show) {
+            const modal = document.getElementById('legal-modal');
+            const body = document.body;
+
+            if (show) {
+                modal.classList.remove('hidden');
+                body.classList.add('overflow-hidden');
+            } else {
+                modal.classList.add('hidden');
+                body.classList.remove('overflow-hidden');
+            }
+        }
+
+        // Fermer la modale si on clique en dehors du contenu
+        document.getElementById('legal-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                toggleModal(false);
+            }
+        });
+
+        // 6. Gestion du Formulaire (Redirection WhatsApp)
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const depart = document.getElementById('depart').value;
+            const arrivee = document.getElementById('arrivee').value;
+            const date = document.getElementById('date').value;
+            const heure = document.getElementById('heure').value;
+            const passagers = document.getElementById('passagers').value;
+            const vehicule = document.getElementById('vehicule').value;
+
+            const message = `Bonjour JM DRIVER, je souhaite réserver une course.
+
+📍 Départ : ${depart}
+🏁 Arrivée : ${arrivee}
+📅 Date : ${date}
+🕒 Heure : ${heure}
+👤 Passagers : ${passagers}
+🚗 Véhicule : ${vehicule}`;
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.location.assign(whatsappUrl);
+        });
+    </script>
+</body>
+</html>
